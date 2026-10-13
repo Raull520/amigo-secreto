@@ -1,0 +1,46 @@
+# --- Dependencias y entornos virtuales (NUNCA commitear) ----------------- #
+# El .venv contiene rutas absolutas de la maquina y del usuario.
+backend/.venv/
+.venv/
+venv/
+env/
+
+# 1100+ archivos de dependencias
+frontend/node_modules/
+node_modules/
+
+# --- Bytecode de Python --------------------------------------------------- #
+__pycache__/
+*.py[cod]
+*$py.class
+
+# --- Builds --------------------------------------------------------------- #
+frontend/dist/
+dist/
+build/
+
+# --- Secretos y configuracion local (nunca commitear) --------------------- #
+# La app no guarda credenciales, pero esto evita subir un .env por accidente.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+smtp.json
+
+# --- Logs ----------------------------------------------------------------- #
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# --- Editores y sistema operativo ---------------------------------------- #
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini

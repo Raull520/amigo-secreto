@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+/* --- Animaciones personalizadas del sorteo --- */
+
+@keyframes float-shuffle {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translateY(-12px) rotate(8deg) scale(1.08);
+  }
+}
+
+.animate-shuffle {
+  animation: float-shuffle 0.6s ease-in-out infinite;
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Transición de entrada del resultado del sorteo */
+.pop-enter-active {
+  animation: pop-in 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Transición de la lista de participantes / reglas */
+.list-enter-active,
+.list-leave-active {
+  transition: all 0.25s ease;
+}
+.list-enter-from,
+.list-leave-to {
+  opacity: 0;
+  transform: translateX(-12px);
+}
+
+/* --- Fondo navideño ------------------------------------------------------- */
+/* Degradado suave (menta -> crema -> rosa) con una textura de "nieve" muy
+   tenue encima. Las tres capas van en background-image, de arriba hacia abajo:
+
+   1. puntos verdes
+   2. puntos rojos (desfasados media celda, para que no forme una grilla obvia)
+   3. el degradado de fondo
+
+   Se define acá y no con utilidades de Tailwind porque bg-gradient-* también
+   escribe background-image: dos clases definirían la misma propiedad y una
+   pisaría a la otra. */
+.fondo-navideno {
+  background-color: #ecfdf5;
+  background-image:
+    radial-gradient(circle, rgb(16 185 129 / 0.1) 1.5px, transparent 1.5px),
+    radial-gradient(circle, rgb(244 63 94 / 0.08) 1.5px, transparent 1.5px),
+    linear-gradient(135deg, #d1fae5 0%, #fefce8 45%, #ffe4e6 100%);
+  background-size:
+    46px 46px,
+    46px 46px,
+    100% 100%;
+  background-position:
+    0 0,
+    23px 23px,
+    0 0;
+}
